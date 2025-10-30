@@ -1,4 +1,6 @@
-[gd_scene load_steps=18 format=3 uid="uid://ypq3mj4whi5y"]
+[gd_scene load_steps=19 format=3 uid="uid://ypq3mj4whi5y"]
+
+[ext_resource type="PackedScene" uid="uid://ct08bjxw0mayi" path="res://Scenes/prison_guard/prison_guard.tscn" id="1_s7qwp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s04ua"]
 sky_top_color = Color(0.785951, 0.691533, 0.633649, 1)
@@ -276,7 +278,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7438, 0.433033, 7.02507)
 mesh = SubResource("SphereMesh_u4yw5")
 
 [node name="Patrol4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.18348, 0.579604, -8.18204)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0209098, 0.579604, -6.8807096)
 mesh = SubResource("SphereMesh_u4yw5")
 
 [node name="Patrol2" type="MeshInstance3D" parent="."]
@@ -284,10 +286,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.90653, 0.785158, -7.65067)
 mesh = SubResource("SphereMesh_u4yw5")
 
 [node name="Prisoner" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.93143, 1.03655, 3.31889)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.503719, 1.03655, 2.9528022)
 mesh = SubResource("CapsuleMesh_03ik7")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Prisoner"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Prisoner/StaticBody3D"]
 shape = SubResource("ConvexPolygonShape3D_1i6wo")
+
+[node name="PrisonGuard" parent="." node_paths=PackedStringArray("patrol_points", "attack_target") instance=ExtResource("1_s7qwp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.542676, 0.38019127, -7.2929134)
+movement_speed = 3.0
+patrol_points = [NodePath("../Patrol1"), NodePath("../Patrol2"), NodePath("../Patrol3"), NodePath("../Patrol4")]
+attack_target = NodePath("../Prisoner")
+attack_range = 1.0

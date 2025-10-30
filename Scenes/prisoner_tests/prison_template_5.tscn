@@ -273,7 +273,6 @@ mesh = SubResource("CapsuleMesh_03ik7")
 script = ExtResource("1_avgn3")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Prisoner" groups=["Players"]]
-collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Prisoner/StaticBody3D"]
 shape = SubResource("ConvexPolygonShape3D_1i6wo")
@@ -288,10 +287,10 @@ shape = SubResource("CylinderShape3D_7fxam")
 wait_time = 2.0
 one_shot = true
 
-[node name="PrisonGuard" parent="." instance=ExtResource("2_chtil")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.04731, -1.19209e-07, -6.02696)
-walking_speed = 2.0
-chasing_speed = 4.0
+[node name="PrisonGuard" parent="." node_paths=PackedStringArray("patrol_points", "attack_target") instance=ExtResource("2_chtil")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5987798, -1.19209e-07, -8.547415)
+patrol_points = []
+attack_target = NodePath("../Prisoner")
 
 [connection signal="body_entered" from="Prisoner/Area3D" to="Prisoner" method="_on_area_3d_body_entered"]
 [connection signal="timeout" from="Prisoner/Timer" to="Prisoner" method="_on_timer_timeout"]
