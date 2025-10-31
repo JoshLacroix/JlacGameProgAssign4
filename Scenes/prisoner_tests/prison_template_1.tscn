@@ -1,4 +1,6 @@
-[gd_scene load_steps=12 format=3 uid="uid://pxwmh4efypf8"]
+[gd_scene load_steps=13 format=3 uid="uid://pxwmh4efypf8"]
+
+[ext_resource type="PackedScene" uid="uid://ct08bjxw0mayi" path="res://Scenes/prison_guard/prison_guard.tscn" id="1_76dom"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s04ua"]
 sky_top_color = Color(0.785951, 0.691533, 0.633649, 1)
@@ -51,7 +53,7 @@ transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -
 shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(0.255446, 0.653176, -0.712817, 0, 0.737277, 0.67559, 0.966823, -0.172577, 0.188334, -5.875, 11.425, 1.185)
+transform = Transform3D(-0.117502406, 0.6709102, -0.73217005, -2.2838663e-08, 0.7372773, 0.67559034, 0.99307275, 0.07938349, -0.08663185, -5.875, 11.425, -1.5695729)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavigationMesh_xybo1")
@@ -152,3 +154,8 @@ mesh = SubResource("SphereMesh_u4yw5")
 [node name="Patrol2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.93849, 0.86077, -7.64234)
 mesh = SubResource("SphereMesh_u4yw5")
+
+[node name="PrisonGuard" parent="." node_paths=PackedStringArray("movement_target", "patrol_points") instance=ExtResource("1_76dom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9759364, 0.38018936, 1.3308101)
+movement_target = NodePath("../Patrol1")
+patrol_points = [NodePath("../Patrol1"), NodePath("../Patrol2")]
